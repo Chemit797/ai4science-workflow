@@ -54,6 +54,25 @@ body:has(#modal[open]){overflow:hidden}
 .case-links{margin:18px 0 22px;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px 15px}.case-links .inline{font-size:13px}
 @media(max-width:680px){.samplegrid{grid-template-columns:1fr}.samplegrid pre{border:0;max-height:250px}.metrics:has(.metric:nth-child(4)) .metric{flex:0 0 50%}.metrics:has(.metric:nth-child(4)) .metric:nth-child(3){border:0}.demo-row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.demo-side{max-width:100%}.map.mobilemap .detail{font-size:13.5px}.map.mobilemap .node-title{font-size:16.5px}.mobilemap .over{font-size:13px}.stage-list a .row{gap:4px}.notegrid>div{min-width:0}.scorechart text{font-size:15px}.stage-list .row small{font-size:12px}}
+@media(min-width:391px){.tool-github{display:inline-flex;align-items:center;justify-content:center}}
+.loop-banner,.loop-heading,.loop-name,.loop-shortcuts{display:flex;align-items:center}
+.loop-banner{justify-content:space-between;gap:14px 24px;flex-wrap:wrap;border:1px solid var(--teal-line);background:var(--green-bg);border-radius:10px;padding:16px 20px}
+.loop-heading{gap:14px}
+.loop-heading>.ic{width:28px;height:28px;color:var(--teal);stroke-width:1.6}
+.loop-name{gap:7px;width:fit-content;font-size:18px;line-height:1.45;letter-spacing:-.02em}
+.loop-heading:hover .loop-name,.skill-card h3 a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.loop-name .ic{color:var(--teal);width:16px}
+.loop-banner .row{gap:20px}
+.loop-shortcuts{gap:8px 24px;margin-top:13px;flex-wrap:wrap}
+#discovery-request{overflow-wrap:anywhere;margin-bottom:10px}
+#s-loop+.chapter{margin-top:29px}
+@media(max-width:680px){
+ .loop-banner{padding:14px 16px}
+ .loop-name{font-size:17px}
+ .loop-banner .row{justify-content:space-between;flex:1 0 100%}
+ .loop-shortcuts{gap:8px 15px}
+ .loop-shortcuts .inline{font-size:13px}
+}
 @media print{#top,.sidebar,#toc,.pagefoot,.pager,.tools,.action,.diagram-bar .row,.quiet{display:none!important}.layout{display:block;padding:0}main{margin:0}.chapter{break-inside:avoid}.diagram .map{display:block}.mobilemap{display:none!important}}
 
 </style></head>
@@ -234,7 +253,17 @@ const stages=[
  ['archive',t('归档与复盘','Archive and review'),t('核对恢复能力，留下可撤回的判断和下一轮问题。','Verify recovery and carry revisable findings to the next question.'),'memory','M02',reviewCard]
 ];
 const stageLabels=Object.fromEntries(stages.map(r=>[r[0],r[1]]));
+const workflowRepo='https://github.com/Chemit797/ai4science-workflow';
+const loopRepo='https://github.com/Chemit797/skills-for-the-loop';
+const loopFiles={
+ guide:'START.md',catalog:'catalog.json',skill:'skills/discover-sources/SKILL.md',
+ record:'templates/source-record.md',diff:'tools/source_diff.py',manual:'tools/README.md',
+ handoff:'workflows/research-handoff.md',check:'CHECK.md',competition:'examples/try.md',
+ paper:'examples/columns/try.md',tests:'evals/README.md'
+};
+const loopFile=key=>loopRepo+'/blob/main/'+loopFiles[key];
 const skillDefs=[
+ ['discover-sources','discover-sources','scan-line',t('来源发现与选读','Source discovery and triage'),'information',t('从博客、GitHub 仓库和榜单中找漏项。对照新旧快照，决定先读哪一段、哪条判断要改。','Find gaps in blog, GitHub and leaderboard coverage. Compare snapshots to decide what to reread and which conclusions to revisit.'),t('研究问题或赛事届次、获准的本地索引和截止时点。有旧清单或摘记时一起提供。','A research question or competition edition, authorized local sources and a cutoff. Include earlier lists or notes if available.'),t('优先阅读和跳过的段落、原件位置、需要更新的判断、未查范围及重查条件。','Reading priorities, passages to skip, source locations, decisions to revise, gaps and conditions for another check.'),t('只读获准的本地材料。取得新快照后手动回访。只核指定段落时直接作答，不扩搜。','Use authorized local material only. Start a revisit manually when a new snapshot arrives. Stay within the supplied passages for a scoped check.'),[],'','entry'],
  ['roundup','research-roundup','book-open',t('外部资料核验','Research synthesis'),'information data analysis',t('把论文、公开代码和外部消息拆成可核实的主张。','Turn papers, code and external reports into checkable claims.'),t('原文链接、版本、团队已有证据。','Primary sources, versions and evidence already held.'),t('主张逐项核对表、未决项与分工建议。','Claim checks, unresolved points and suggested assignments.'),t('阅读记录只证明阅读行为。引用他人自报的成绩时标明来源。','A reading log establishes that a source was read. Attribute author-reported scores.'),[], 'I02','entry'],
  ['gate','ai4science-competition-gate','scale',t('代理评估与异步提交','Proxy evaluation and portal receipts'),'data decision evaluation logs dashboard',t('审查代理能否影响候选选择，或核对特殊门户里一次提交的状态。','Assess a proxy for a decision or reconcile a release in an asynchronous portal.'),t('父件与候选、比较范围、独立性记录，或具体包和条目回执。','Baseline, candidate, scope and independence, or an artifact and portal receipt.'),t('支持的决策范围、证据缺口，或按时点区分的发布与出分状态。','A defensible use for the metric, uncertainty, or dated processing and score states.'),t('普通代码实现、通用交接和 Kaggle 原生提交各走对应流程。','Use the relevant workflow for implementation, generic handoffs and native Kaggle submissions.'),[gateBase+'SKILL.md',gateBase+'references/eval-calibration.md',gateBase+'references/portal-submission.md',gateProxy,gatePortal],'E02','evaluate'],
  ['bridge','competition-round-bridge','route',t('跨轮研究交接','Research handoff'),'analysis memory logs file-structure dashboard',t('将评估冲突、反例和未完成的决定带到下一轮。','Carry a conflict, counterexample and unresolved decision to the next round.'),t('上一轮问题、决定、读数、证据位置和双方日报。','Prior question, decision, results, evidence and daily notes.'),t('一条带适用范围的研究记忆，以及由下一人验收的请求。','A scoped finding and an actionable handoff to the next contributor.'),t('参与者自己确认交付。此能力不管理作业、审批或发布。','Contributors verify their own handoffs. Job control and approval remain separate.'),[bridgeBase+'SKILL.md',bridgeBase+'references/files.md'],'M02','archive'],
@@ -250,7 +279,7 @@ const titles={framework:{overview:'Overview',...moduleTitles},playbook:{overview
 const sidebarGroups={
  framework:[['Framework',['overview']],['Local Assets',bits('information data memory logs')],['Workflow',bits('analysis decision code evaluation')],['Infrastructure',bits('file-structure dashboard')],['Capabilities',['skills/library']]],
  playbook:[['Playbook',['overview']],[t('开赛准备','Prepare'),bits('entry contract')],[t('研究迭代','Iterate'),bits('design execute evaluate')],[t('交付与收尾','Deliver'),bits('release archive')],[t('执行规范','Practices'),bits('engineering team')]],
- skills:[['Skills',['library']],[t('资料与判断','Evidence'),bits('roundup gate')],[t('协作与工程','Collaboration'),bits('bridge orchestration orca')],[t('赛题专项','Competition tools'),bits('kaggle vem')]],
+ skills:[['Skills',['library']],[t('资料与判断','Evidence'),bits('discover-sources roundup gate')],[t('协作与工程','Collaboration'),bits('bridge orchestration orca')],[t('赛题专项','Competition tools'),bits('kaggle vem')]],
  retrospective:[['Retrospective',['overview']],['Competitions',bits('vcc vem')],[t('经验与方法','Methods'),bits('comparison lessons collaboration')]]
 };
 
@@ -543,23 +572,69 @@ function dashboardPage(){
  sec('handoff',t('协作视图','Handoffs'),table([t('编号','Ticket'),t('请求','Request'),t('状态','State'),t('事件数','Events')],tix.map(x=>[code(x.ticket),button('rec:'+x.ref,x.title,'','inline'),badge(x.status,x.actor?'caution':''),x.history.length]))+caption(t('这是共享文件夹的一种团队用法。双方的操作、时间和对话是模拟记录。','This is one shared-folder configuration. Participants, times and messages are simulated.')))+
  sec('skills',t('相关 Skills','Related Skills'),relatedSkills('dashboard'))
 }
+function loopBanner(){
+ const guide=external(loopFile('guide'),t('使用指南','Quick start'),'inline');
+ const download=`<a class="action primary" href="${loopRepo}/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">${ic('download')}${t('下载 ZIP','Download ZIP')}</a>`;
+ return `<div class="loop-banner"><a class="loop-heading" href="${loopRepo}" target="_blank" rel="noopener noreferrer" title="GitHub · Skills for the Loop">${ic('github')}<span>
+  <strong class="loop-name">Skills for the Loop ${ic('arrow-up-right')}</strong>
+  <span class="sub">Information · ${t('公开试用','Public preview')}</span></span></a>
+  <div class="row">${guide}${download}</div></div>`
+}
+function loopRow(file,icon,title,hint){
+ return `<a class="listlink" target="_blank" rel="noopener noreferrer" href="${loopFile(file)}">${ic(icon)}<div class="grow">
+  <strong>${esc(title)}</strong><span class="sub">${esc(hint)}</span></div>${ic('arrow-up-right')}</a>`
+}
+function loopGuide(){
+ const scope=t('从仓库下载完整目录，保留文件间的相对路径。在根目录让助手按 SKILL.md 执行。比对脚本需要 Python 3.11 及以上版本，只使用标准库。','Download the repository and keep its folders together. From the root, ask your assistant to follow SKILL.md. The optional comparison tool uses only the Python 3.11+ standard library.');
+ const prompt=t('请按 skills/discover-sources/SKILL.md，只查〔获准的本地目录〕。截至〔时间与时区〕，〔原判断〕还成立吗？先给建议改写，标出优先读的段落、未查范围和重查条件。保留旧稿。','Follow skills/discover-sources/SKILL.md using only [authorized local folder]. As of [time and zone], does [previous conclusion] hold? Suggest revised wording, identify priority passages and list gaps and reasons to revisit. Preserve the original.');
+ return sec('source',t('源文件与用法','Files and usage'),loopBanner()+txt(scope)+
+  row([external(loopFile('skill'),'SKILL.md','inline'),external(loopFile('catalog'),t('能力目录','Catalog'),'inline')])+
+  note(t('可以这样问','Try this request'),`<p id="discovery-request">${esc(prompt)}</p>`+
+   button('copy-request',t('复制提问','Copy request'),'copy','quiet'))) +
+  sec('resources',t('配套工具与交接','Tools and handoff'),`<div class="linkgrid">`+
+   loopRow('record','clipboard-list',t('来源记录模板','Source record'),t('记录版本、已读段落和重开条件。','Keep versions, passages read and revisit criteria.'))+
+   loopRow('manual','git-fork',t('快照比对指南','Snapshot comparison'),t('准备 JSON 清单，区分缺列与访问失败。','Prepare JSON snapshots and interpret gaps in access.'))+
+   loopRow('handoff','route',t('跨来源研究交接','Cross-source handoff'),t('用论文、讨论和更正更新研究决定。','Revisit a decision using papers, discussions and corrections.'))+
+   loopRow('check','circle-check',t('交接复核卡','Review checklist'),t('转交前核对动作时间、缺证范围、归属和分母。','Check event times, gaps, attribution and denominators.'))+'</div>'+
+   `<div class="tilebar">${external(loopFile('diff'),'source_diff.py','inline')}${jump('skills/roundup',skillMap.roundup.title)}</div>`)+
+  sec('examples',t('离线练习与验证','Offline exercises and validation'),`<div class="linkgrid">`+
+   loopRow('competition','flag',t('汐桥杯周报','Competition brief'),t('榜单链接了仓库，能把分数归给某次提交吗？','Does a repository link on a leaderboard identify the scored commit?'))+
+   loopRow('paper','book-open',t('纸舟书库的论文勘误','Paper correction'),t('论文更正了表中行名，研究方案里哪句话要改？','A paper corrected its row labels. Which part of the plan changes?'))+'</div>'+
+   txt(t('两套练习均为虚构材料。试用中曾将文件署时误记为提交时间。交接前仍需人工核对。','Both exercises use fictional material. A trial confused a document timestamp with its submission time. Review the evidence before handing work over.'))+
+   row([external(loopFile('tests'),t('测试与试用记录','Tests and trial results'),'inline'),jump('framework/information','Information'),jump('playbook/entry',stageLabels.entry)]))
+}
+function skillCard(s){
+ const link=s.id==='discover-sources'?external(loopFile('skill'),'SKILL.md','inline'):
+  s.assets.length?button('source:'+s.assets[0],t('查看源文件','View source'),'file-text','quiet'):'';
+ return `<article class="tile skill-card"><div class="apart">${ic(s.icon)}${skillBadge(s)}</div>
+  <h3>${to('skills/'+s.id,esc(s.title))}</h3><div class="codepath">${esc(s.name)}</div><p>${s.lead}</p>
+  <div class="tagline">${s.modules.map(k=>to('framework/'+k,moduleTitles[k],'chip')).join('')}</div>
+  <div class="tilebar">${jump('skills/'+s.id,t('查看能力','Details'))}${link}</div></article>`
+}
 function skillPage(){
  const s=skillMap[key];
  if(!s){
   const filtered=skillDefs.filter(s=>state.skillFilter==='all'||s.modules.includes(state.skillFilter));
   const chips=[['all',t('全部模块','All modules')],...Object.entries(moduleTitles)].map(([k,v])=>button('filter:'+k,v,'','pill',`aria-pressed="${k===state.skillFilter}"`)).join('');
-  return intro('Library',t('Skills 科研能力库','Skills Library'),t('按科研环节筛选能力，查看使用时机、输入与交付物。两个项目级 Skill 随包提供，其余入口注明运行环境或外部依赖。','Filter by module to see when to use each capability, its inputs and expected results. Two project skills are included. Other entries identify their dependencies.'))+
-   sec('catalog',t('按模块查找','Browse by module'),`<div class="row filters">${chips}</div><div class="tiles">${filtered.map(x=>`<article class="tile skill-card"><div class="apart">${ic(x.icon)}${skillBadge(x)}</div><h3>${to('skills/'+x.id,esc(x.title))}</h3><div class="codepath">${x.name}</div><p>${x.lead}</p><div class="tagline">${x.modules.map(k=>to('framework/'+k,moduleTitles[k],'chip')).join('')}</div><div class="tilebar">${jump('skills/'+x.id,t('查看能力','Details'))}${button('github:'+x.id,'GitHub','github','quiet')}</div></article>`).join('')}</div>`,{first:true})+
-   sec('files',t('随包提供的源文件','Included source files'),sources([gateBase+'SKILL.md',bridgeBase+'SKILL.md'])+caption(t('GitHub 入口已预留。项目源文件可直接查看和下载。','GitHub links are reserved for the future catalog. Included files can be opened and downloaded here.')))
+  return intro('Library',t('Skills 科研能力库','Skills Library'),t('按科研环节查找技能，了解用途、输入和交付物。','Find a capability by research stage, then check when to use it and what it delivers.'))+
+   sec('loop','Skills for the Loop',loopBanner()+
+    `<div class="loop-shortcuts">${jump('skills/discover-sources',t('技能用法','Skill guide'))}${jump('skills/discover-sources/resources',t('工具与模板','Tools'))}${jump('skills/discover-sources/examples',t('练习与验证','Exercises'))}</div>`,{first:true,hidden:true})+
+   sec('catalog',t('按模块查找','Browse by module'),`<div class="row filters">${chips}</div><div class="tiles">${filtered.map(skillCard).join('')}</div>`)+
+   sec('files',t('随包提供的源文件','Included source files'),sources([gateBase+'SKILL.md',bridgeBase+'SKILL.md'])+caption(t('这两项可直接查看和下载。其他条目在各自的详情页注明仓库或运行环境。','These two project skills are available offline. Other entries identify their repository or required environment.')))
  }
- return intro('Library',s.title,s.lead)+
+ const overview=intro('Library',s.title,s.lead)+
   sec('usage',t('使用范围','Scope'),fig(s.name,skillBadge(s),bodybox(notes([[t('输入','Inputs'),s.input],[t('交付物','Outputs'),s.output],[t('边界','Limits'),s.limit]])))+
-  `<div class="tagline">${s.modules.map(k=>to('framework/'+k,moduleTitles[k]+' '+ic('arrow-up-right'),'chip')).join('')}</div>`,{first:true})+
-  sec('source',t('源文件与参考','Source files'),(s.assets.length?sources(s.assets):txt(t('此项依赖外部安装或 Orca 环境，当前包提供能力说明和适用范围。','This entry requires an external installation or Orca. The kit documents its scope.')))+`<div class="tilebar">${button('github:'+s.id,t('GitHub 源文件','GitHub source'),'github')}${badge(t('待接入','Not connected'),'neutral')}</div>`)+
+  `<div class="tagline">${s.modules.map(k=>to('framework/'+k,moduleTitles[k]+' '+ic('arrow-up-right'),'chip')).join('')}</div>`,{first:true});
+ if(s.id==='discover-sources')return overview+loopGuide();
+ return overview+
+  sec('source',t('源文件与参考','Source files'),s.assets.length?sources(s.assets):txt(t('此项依赖外部安装或 Orca 环境，当前包提供能力说明和适用范围。','This entry requires an external installation or Orca. The kit documents its scope.')))+
   (s.id==='gate'?sec('trace',t('F250 证据路径','F250 evidence trail'),recLinks('A02 E02 Q02 L04 M02')+caseLinks()):'')+
   sec('use-case',t('关联案例','Related case'),(s.record?recordBox(rec(s.record)):txt(s.id==='vem'?t('VEM 的 T1 总分与四个分项分开保留。点击下方比赛复盘查看收官证据。','VEM records the T1 aggregate and its four components separately. Review the closing evidence below.'):t('这里记录适用场景。当前资料没有提供本次参赛时实际调用的证据。','This is an applicability note. The archive does not establish historical use.')))+row([jump('playbook/'+s.phase,stageLabels[s.phase]),jump(s.id==='vem'?'retrospective/vem':'retrospective/collaboration',s.id==='vem'?'Virtual Embryo':retroPages.collaboration)]))
 }
-function skillBadge(s){return s.assets.length?badge(t('随包提供 · 试点','Included · Pilot')):badge(['orca','orchestration'].includes(s.id)?'Orca':t('外部依赖','External'),'neutral')}
+function skillBadge(s){
+ if(s.id==='discover-sources')return badge(t('GitHub · 公开试用','GitHub · Preview'));
+ return s.assets.length?badge(t('随包提供 · 试点','Included · Pilot')):badge(['orca','orchestration'].includes(s.id)?'Orca':t('外部依赖','External'),'neutral')
+}
 
 
 const practices={
@@ -853,10 +928,12 @@ function hashLink(part=''){
  return '#/'+route()+(part?'/'+part:'')+(params.size?'?'+params:'')
 }
 function header(){
+ const repo=group==='skills'?loopRepo:workflowRepo;
+ const repoLabel='GitHub · '+(group==='skills'?'Skills for the Loop':'AI4Science Workflow');
  return `<div class="topline">${iconbtn('menu',t('打开侧栏','Menu'),'menu','hamburger')}${to('framework/overview',logo,'brand')}
  <nav aria-label="${t('主导航','Navigation')}">${Object.entries(tops).map(([k,title])=>to(k+'/'+base[k],title,'',group===k?'aria-current="page"':'')).join('')}</nav>
  <div class="tools"><button class="finder" data-do="search" aria-label="${t('全局搜索','Search')}">${ic('search')}<span>${t('搜索文档','Search docs')}</span><kbd>Ctrl K</kbd></button>
- ${iconbtn('toc',tocName,'list','tocbtn')}${iconbtn('language',t('Switch to English','切换到中文'),'lang')}${themeControl()}<span class="vline"></span>${iconbtn('github','GitHub · '+t('待接入','Not connected'),'github','tool-github')}</div></div>`
+ ${iconbtn('toc',tocName,'list','tocbtn')}${iconbtn('language',t('Switch to English','切换到中文'),'lang')}${themeControl()}<span class="vline"></span><a class="icon tool-github" href="${repo}" aria-label="${repoLabel}" title="${repoLabel}" target="_blank" rel="noopener noreferrer">${ic('github')}</a></div></div>`
 }
 function sidebar(){
  return `<nav aria-label="${tops[group]}">${sidebarGroups[group].map(([label,ids])=>`<div class="s-group"><div class="s-label">${label}</div>${ids.map(id=>{
@@ -969,11 +1046,6 @@ function rawFile(path,tree=false){
   dialog(path,txt(viewer?t('项目看板根据目录里的记录生成。空白项目尚无研究记录。','A board built from the project records. The starter has no research notes yet.'):t('这是看板的生成文件。完整内容随标准项目一起下载。','This generated file is included in the starter.'))+`<div class="tilebar">${viewer?external('studio/新比赛/index.html',t('打开空白看板','Open the empty board')):''}${button('starter',t('下载标准项目','Download starter'),'download')}</div>`)
  }else toast(t('未找到原件','File unavailable'))
 }
-function github(id){
- const s=skillMap[id];
- dialog('GitHub · '+t('待接入','Not connected'),txt(t('仓库入口已预留。Skills 源文件仓库尚未接入。','This interface is reserved for the future repository. The Skills repository is not connected yet.'))+
- (s?`<p class="codepath">${esc(s.name)}</p>`+(s.assets.length?sources(s.assets):''):jump('skills/library','Skills Library')))
-}
 function buildIndex(){
  const saved={group,key,sections,expandedItem,state:{...state}},result=[];
  expandedItem='';
@@ -984,8 +1056,16 @@ function buildIndex(){
   Object.assign(state,initialState,variants);
   host.innerHTML=renderBody();
   const page=tops[group]+' / '+pageTitle(path),root=host.content;
-  const add=(id,title,node)=>result.push({url:hashLink(id),title,page,body:readable(node),path});
-  if(!Object.keys(variants).length)add('',root.querySelector('h1').textContent,root.querySelector('.intro'));
+  const add=(id,title,node)=>{
+   const linked=group==='skills'?[...node.querySelectorAll('a[href^="'+loopRepo+'"]')]
+    .map(a=>a.href===loopRepo?'skills-for-the-loop':a.href.slice(loopRepo.length+1).replace(/^blob\/main\//,'')):[];
+   result.push({url:hashLink(id),title,page,body:[readable(node),...linked].join(' '),path})
+  };
+  if(!Object.keys(variants).length){
+   const skill=group==='skills'&&skillMap[key];
+   const title=root.querySelector('h1').textContent;
+   add('',skill?title+' · '+skill.name:title,root.querySelector('.intro'))
+  }
   for(const [id,label] of sections){
    const node=root.getElementById('s-'+id);
    if(Object.keys(variants).length&&!node.querySelector('button[aria-pressed=true]'))continue;
@@ -1042,6 +1122,7 @@ function action(cmd){
  case 'search':search();break;
  case 'top':modal.close();anchor='';expandedItem='';history.replaceState(null,'',hashLink());align();break;
  case 'copy':modal.close();copy(location.href.split('#')[0]+hashLink(anchor));break;
+ case 'copy-request':copy($('#discovery-request').textContent);break;
  case 'toc':dialog(tocName,tocItems());break;
  case 'menu':showSidebar(!document.body.classList.contains('menu'));break;
  case 'theme':
@@ -1050,7 +1131,6 @@ function action(cmd){
  case 'language':{
   const lang=english?'zh':'en',url=new URL(location.href);prefs.put('lang',lang);url.searchParams.set('lang',lang);location.assign(url.toString());break
  }
- case 'github':github(arg);break;
  case 'zoom':dialog(t('科研工作流','Research workflow'),diagram(true),'wide');break;
  case 'source':rawFile(arg);break;
  case 'save':download(arg.split('/').at(-1),D.files[arg]);break;
