@@ -256,6 +256,10 @@ const stageLabels=Object.fromEntries(stages.map(r=>[r[0],r[1]]));
 const workflowRepo='https://github.com/Chemit797/ai4science-workflow';
 const loopRepo='https://github.com/Chemit797/skills-for-the-loop';
 const loopFiles={
+ lmGuide:'logs-memory/START.md',lmCatalog:'logs-memory/catalog.json',lmCheck:'logs-memory/CHECK.md',
+ lmFlow:'logs-memory/workflows/logs-memory/handoff.md',lmRecord:'logs-memory/templates/logs-memory/record.md',
+ lmTool:'logs-memory/tools/logs-memory/README.md',lmExamples:'logs-memory/examples/logs-memory/try.md',
+ lmTests:'logs-memory/evals/logs-memory/README.md',
  guide:'START.md',catalog:'catalog.json',skill:'skills/discover-sources/SKILL.md',
  record:'templates/source-record.md',diff:'tools/source_diff.py',manual:'tools/README.md',
  handoff:'workflows/research-handoff.md',check:'CHECK.md',competition:'examples/try.md',
@@ -266,6 +270,7 @@ const skillDefs=[
  ['discover-sources','discover-sources','scan-line',t('来源发现与选读','Source discovery and triage'),'information',t('从博客、GitHub 仓库和榜单中找漏项。对照新旧快照，决定先读哪一段、哪条判断要改。','Find gaps in blog, GitHub and leaderboard coverage. Compare snapshots to decide what to reread and which conclusions to revisit.'),t('研究问题或赛事届次、获准的本地索引和截止时点。有旧清单或摘记时一起提供。','A research question or competition edition, authorized local sources and a cutoff. Include earlier lists or notes if available.'),t('优先阅读和跳过的段落、原件位置、需要更新的判断、未查范围及重查条件。','Reading priorities, passages to skip, source locations, decisions to revise, gaps and conditions for another check.'),t('只读获准的本地材料。取得新快照后手动回访。只核指定段落时直接作答，不扩搜。','Use authorized local material only. Start a revisit manually when a new snapshot arrives. Stay within the supplied passages for a scoped check.'),[],'','entry'],
  ['roundup','research-roundup','book-open',t('外部资料核验','Research synthesis'),'information data analysis',t('把论文、公开代码和外部消息拆成可核实的主张。','Turn papers, code and external reports into checkable claims.'),t('原文链接、版本、团队已有证据。','Primary sources, versions and evidence already held.'),t('主张逐项核对表、未决项与分工建议。','Claim checks, unresolved points and suggested assignments.'),t('阅读记录只证明阅读行为。引用他人自报的成绩时标明来源。','A reading log establishes that a source was read. Attribute author-reported scores.'),[], 'I02','entry'],
  ['gate','ai4science-competition-gate','scale',t('代理评估与异步提交','Proxy evaluation and portal receipts'),'data decision evaluation logs dashboard',t('审查代理能否影响候选选择，或核对特殊门户里一次提交的状态。','Assess a proxy for a decision or reconcile a release in an asynchronous portal.'),t('父件与候选、比较范围、独立性记录，或具体包和条目回执。','Baseline, candidate, scope and independence, or an artifact and portal receipt.'),t('支持的决策范围、证据缺口，或按时点区分的发布与出分状态。','A defensible use for the metric, uncertainty, or dated processing and score states.'),t('普通代码实现、通用交接和 Kaggle 原生提交各走对应流程。','Use the relevant workflow for implementation, generic handoffs and native Kaggle submissions.'),[gateBase+'SKILL.md',gateBase+'references/eval-calibration.md',gateBase+'references/portal-submission.md',gateProxy,gatePortal],'E02','evaluate'],
+ ['logs-memory','Logs & Memory','clipboard-list',t('研究日志与接班','Research logs and handoffs'),'logs memory',t('把昨天的决定、仍有效的条件和下一步写成交班记录。收到更正后，追加需要改判的部分。','Record decisions, their limits and the next check. Append changes when new evidence arrives.'),t('上一班原文、可查的记录与版本、截止时间和时区。','The previous handoff, authorized records, versions and a cutoff with time zone.'),t('一段可转发的交接，列明依据、责任人、未核范围和重开条件。','A short handoff with evidence, owners, open questions and conditions for reopening a decision.'),t('离线工作流程，无需安装。文件一致不能证明签收，缺少记录时保留未知。','Offline workflow with no installation. Matching files do not prove acceptance. Leave missing events unresolved.'),[],'','archive'],
  ['bridge','competition-round-bridge','route',t('跨轮研究交接','Research handoff'),'analysis memory logs file-structure dashboard',t('将评估冲突、反例和未完成的决定带到下一轮。','Carry a conflict, counterexample and unresolved decision to the next round.'),t('上一轮问题、决定、读数、证据位置和双方日报。','Prior question, decision, results, evidence and daily notes.'),t('一条带适用范围的研究记忆，以及由下一人验收的请求。','A scoped finding and an actionable handoff to the next contributor.'),t('参与者自己确认交付。此能力不管理作业、审批或发布。','Contributors verify their own handoffs. Job control and approval remain separate.'),[bridgeBase+'SKILL.md',bridgeBase+'references/files.md'],'M02','archive'],
  ['orchestration','orchestration','network',t('多角色独立审阅','Independent review'),'analysis decision code logs',t('把存在分歧的判断交给独立角色，按证据对象分工。','Assign disputed claims to independent reviewers by evidence type.'),t('要裁定的主张、可读范围、唯一写入位置和验收标准。','A claim, permitted sources, write boundaries and acceptance criteria.'),t('各角色报告、争议清单与协调人裁定。','Independent reports, disagreements and adjudication.'),t('报告中的“完成”仍需与原始产物和回执核对。','Reconcile claims of completion with original artifacts and receipts.'),[],'L03','execute'],
  ['orca','orca-cli','terminal',t('工作区与终端管理','Workspace management'),'code logs file-structure dashboard',t('定位具体工作区、终端和交接对象，保持任务边界清晰。','Locate the relevant workspace, terminal and handoff target.'),t('明确的项目、工作区和本次授权动作。','An identified project, workspace and permitted action.'),t('可定位的工作区、状态观察或交接记录。','Workspace reference, state observation or transfer record.'),t('正式运行状态回到所属项目的调度与回执核实。','Confirm runtime status against the project’s scheduler and receipts.'),[],'L03','execute'],
@@ -279,7 +284,7 @@ const titles={framework:{overview:'Overview',...moduleTitles},playbook:{overview
 const sidebarGroups={
  framework:[['Framework',['overview']],['Local Assets',bits('information data memory logs')],['Workflow',bits('analysis decision code evaluation')],['Infrastructure',bits('file-structure dashboard')],['Capabilities',['skills/library']]],
  playbook:[['Playbook',['overview']],[t('开赛准备','Prepare'),bits('entry contract')],[t('研究迭代','Iterate'),bits('design execute evaluate')],[t('交付与收尾','Deliver'),bits('release archive')],[t('执行规范','Practices'),bits('engineering team')]],
- skills:[['Skills',['library']],[t('资料与判断','Evidence'),bits('discover-sources roundup gate')],[t('协作与工程','Collaboration'),bits('bridge orchestration orca')],[t('赛题专项','Competition tools'),bits('kaggle vem')]],
+ skills:[['Skills',['library']],[t('资料与判断','Evidence'),bits('discover-sources roundup gate')],[t('协作与工程','Collaboration'),bits('logs-memory bridge orchestration orca')],[t('赛题专项','Competition tools'),bits('kaggle vem')]],
  retrospective:[['Retrospective',['overview']],['Competitions',bits('vcc vem')],[t('经验与方法','Methods'),bits('comparison lessons collaboration')]]
 };
 
@@ -572,12 +577,12 @@ function dashboardPage(){
  sec('handoff',t('协作视图','Handoffs'),table([t('编号','Ticket'),t('请求','Request'),t('状态','State'),t('事件数','Events')],tix.map(x=>[code(x.ticket),button('rec:'+x.ref,x.title,'','inline'),badge(x.status,x.actor?'caution':''),x.history.length]))+caption(t('这是共享文件夹的一种团队用法。双方的操作、时间和对话是模拟记录。','This is one shared-folder configuration. Participants, times and messages are simulated.')))+
  sec('skills',t('相关 Skills','Related Skills'),relatedSkills('dashboard'))
 }
-function loopBanner(){
- const guide=external(loopFile('guide'),t('使用指南','Quick start'),'inline');
+function loopBanner(guideKey='guide',label='Information'){
+ const guide=external(loopFile(guideKey),t('使用指南','Quick start'),'inline');
  const download=`<a class="action primary" href="${loopRepo}/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">${ic('download')}${t('下载 ZIP','Download ZIP')}</a>`;
  return `<div class="loop-banner"><a class="loop-heading" href="${loopRepo}" target="_blank" rel="noopener noreferrer" title="GitHub · Skills for the Loop">${ic('github')}<span>
   <strong class="loop-name">Skills for the Loop ${ic('arrow-up-right')}</strong>
-  <span class="sub">Information · ${t('公开试用','Public preview')}</span></span></a>
+  <span class="sub">${esc(label)} · ${t('公开试用','Public preview')}</span></span></a>
   <div class="row">${guide}${download}</div></div>`
 }
 function loopRow(file,icon,title,hint){
@@ -603,8 +608,21 @@ function loopGuide(){
    txt(t('两套练习均为虚构材料。试用中曾将文件署时误记为提交时间。交接前仍需人工核对。','Both exercises use fictional material. A trial confused a document timestamp with its submission time. Review the evidence before handing work over.'))+
    row([external(loopFile('tests'),t('测试与试用记录','Tests and trial results'),'inline'),jump('framework/information','Information'),jump('playbook/entry',stageLabels.entry)]))
 }
+function memoryGuide(){
+ const prompt=t('只看〔获准目录〕中截至〔时间与时区〕的材料。请为下一班写一段短交接，保留决定依据、适用条件和未核范围，写清谁先查哪份原件、留下什么证据、何时重议。保留旧稿。','Use only [authorized files] as of [time and zone]. Write a short handoff with the decision, supporting evidence, limits and gaps. Say who checks which source next, what to record and when to reconsider. Preserve the original.');
+ return sec('source',t('交班与接手','Handoff workflow'),loopBanner('lmGuide','Logs & Memory')+
+  row([external(loopFile('lmFlow'),t('交班流程','Workflow'),'inline'),external(loopFile('lmCatalog'),t('13 项能力目录','13 capabilities'),'inline')])+
+  note(t('可以这样问','Try this request'),`<p id="discovery-request">${esc(prompt)}</p>`+button('copy-request',t('复制提问','Copy request'),'copy','quiet')))+
+  sec('resources',t('记录与复核','Records and checks'),`<div class="linkgrid">`+
+   loopRow('lmRecord','clipboard-list',t('记录模板','Record template'),t('只填本次交接需要的部分。','Keep only the fields needed for this handoff.'))+
+   loopRow('lmCheck','circle-check',t('转交前复核','Before sharing'),t('核对原话、责任和决定条件。','Check wording, ownership and decision criteria.'))+
+   loopRow('lmTool','git-fork',t('文件核对工具','File check'),t('检查本地文件与指定摘要是否一致。','Compare a local file with its expected digest.'))+
+   loopRow('lmTests','book-open',t('工具测试','Tool tests'),t('从 logs-memory/ 运行示例命令。','Run the examples from logs-memory/.'))+'</div>')+
+  sec('examples',t('离线练习','Offline exercises'),txt(t('用末班车预测练习交班，再用星图复查练习接手。只凭前件和新材料追加更新，最后对照示范稿。两题均为虚构。','Practice handing over a bus forecast and reviewing a star chart. Use only the handoff and new records before comparing with the sample updates. Both cases are fictional.'))+
+  row([external(loopFile('lmExamples'),t('打开两套练习','Open exercises'),'inline'),jump('skills/bridge',skillMap.bridge.title)]))
+}
 function skillCard(s){
- const link=s.id==='discover-sources'?external(loopFile('skill'),'SKILL.md','inline'):
+ const link=s.id==='logs-memory'?external(loopFile('lmGuide'),t('使用指南','Guide'),'inline'):s.id==='discover-sources'?external(loopFile('skill'),'SKILL.md','inline'):
   s.assets.length?button('source:'+s.assets[0],t('查看源文件','View source'),'file-text','quiet'):'';
  return `<article class="tile skill-card"><div class="apart">${ic(s.icon)}${skillBadge(s)}</div>
   <h3>${to('skills/'+s.id,esc(s.title))}</h3><div class="codepath">${esc(s.name)}</div><p>${s.lead}</p>
@@ -617,14 +635,15 @@ function skillPage(){
   const filtered=skillDefs.filter(s=>state.skillFilter==='all'||s.modules.includes(state.skillFilter));
   const chips=[['all',t('全部模块','All modules')],...Object.entries(moduleTitles)].map(([k,v])=>button('filter:'+k,v,'','pill',`aria-pressed="${k===state.skillFilter}"`)).join('');
   return intro('Library',t('Skills 科研能力库','Skills Library'),t('按科研环节查找技能，了解用途、输入和交付物。','Find a capability by research stage, then check when to use it and what it delivers.'))+
-   sec('loop','Skills for the Loop',loopBanner()+
-    `<div class="loop-shortcuts">${jump('skills/discover-sources',t('技能用法','Skill guide'))}${jump('skills/discover-sources/resources',t('工具与模板','Tools'))}${jump('skills/discover-sources/examples',t('练习与验证','Exercises'))}</div>`,{first:true,hidden:true})+
+   sec('loop','Skills for the Loop',loopBanner('guide','Information · Logs & Memory')+
+    `<div class="loop-shortcuts">${jump('skills/discover-sources','Information')}${jump('skills/logs-memory','Logs & Memory')}${external(loopFile('lmGuide'),t('接班指南','Handoff guide'),'inline')}</div>`,{first:true,hidden:true})+
    sec('catalog',t('按模块查找','Browse by module'),`<div class="row filters">${chips}</div><div class="tiles">${filtered.map(skillCard).join('')}</div>`)+
    sec('files',t('随包提供的源文件','Included source files'),sources([gateBase+'SKILL.md',bridgeBase+'SKILL.md'])+caption(t('这两项可直接查看和下载。其他条目在各自的详情页注明仓库或运行环境。','These two project skills are available offline. Other entries identify their repository or required environment.')))
  }
  const overview=intro('Library',s.title,s.lead)+
   sec('usage',t('使用范围','Scope'),fig(s.name,skillBadge(s),bodybox(notes([[t('输入','Inputs'),s.input],[t('交付物','Outputs'),s.output],[t('边界','Limits'),s.limit]])))+
   `<div class="tagline">${s.modules.map(k=>to('framework/'+k,moduleTitles[k]+' '+ic('arrow-up-right'),'chip')).join('')}</div>`,{first:true});
+ if(s.id==='logs-memory')return overview+memoryGuide();
  if(s.id==='discover-sources')return overview+loopGuide();
  return overview+
   sec('source',t('源文件与参考','Source files'),s.assets.length?sources(s.assets):txt(t('此项依赖外部安装或 Orca 环境，当前包提供能力说明和适用范围。','This entry requires an external installation or Orca. The kit documents its scope.')))+
@@ -632,6 +651,7 @@ function skillPage(){
   sec('use-case',t('关联案例','Related case'),(s.record?recordBox(rec(s.record)):txt(s.id==='vem'?t('VEM 的 T1 总分与四个分项分开保留。点击下方比赛复盘查看收官证据。','VEM records the T1 aggregate and its four components separately. Review the closing evidence below.'):t('这里记录适用场景。当前资料没有提供本次参赛时实际调用的证据。','This is an applicability note. The archive does not establish historical use.')))+row([jump('playbook/'+s.phase,stageLabels[s.phase]),jump(s.id==='vem'?'retrospective/vem':'retrospective/collaboration',s.id==='vem'?'Virtual Embryo':retroPages.collaboration)]))
 }
 function skillBadge(s){
+ if(s.id==='logs-memory')return badge(t('GitHub · 工作流程','GitHub · Workflow'));
  if(s.id==='discover-sources')return badge(t('GitHub · 公开试用','GitHub · Preview'));
  return s.assets.length?badge(t('随包提供 · 试点','Included · Pilot')):badge(['orca','orchestration'].includes(s.id)?'Orca':t('外部依赖','External'),'neutral')
 }
