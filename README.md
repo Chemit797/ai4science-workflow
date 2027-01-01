@@ -4,14 +4,12 @@
 
 ## Skills for the Loop
 
-[技能库与离线包](https://github.com/Chemit797/skills-for-the-loop)收录四个模块。打开[研究动作索引](https://chemit797.github.io/ai4science-workflow/#/skills/phase5/actions)，用编号或关键词查找 67 项动作。可从[事前决策卡](https://chemit797.github.io/ai4science-workflow/#/skills/phase5/actions?item=DEC-03)直接试用。
+[技能库](https://github.com/Chemit797/skills-for-the-loop)按 10 个工作流模块收录 **71 个独立 Skill**（自研 31 · 外部精选 11 · 存量收编 29）。打开[全库检索](https://chemit797.github.io/ai4science-workflow/#/skills/library/search)或直达任意模块货架：
 
-- [来源查证](https://chemit797.github.io/ai4science-workflow/#/skills/discover-sources)　定位原始证据，比较两次快照。
-- [日志与交班](https://chemit797.github.io/ai4science-workflow/#/skills/logs-memory)　转交决定、责任和下一步。
-- [分析、决策与复盘](https://chemit797.github.io/ai4science-workflow/#/skills/phase3)　结果到达前留存选择，回执到达后再核对。
-- [数据、代码与看板](https://chemit797.github.io/ai4science-workflow/#/skills/phase4)　从页面结论查回真实输入和运行版本。
+- [Information](https://chemit797.github.io/ai4science-workflow/#/skills/information) · [Data](https://chemit797.github.io/ai4science-workflow/#/skills/data) · [Logs](https://chemit797.github.io/ai4science-workflow/#/skills/logs) · [Memory](https://chemit797.github.io/ai4science-workflow/#/skills/memory) · [Analysis](https://chemit797.github.io/ai4science-workflow/#/skills/analysis)
+- [Idea / Decision](https://chemit797.github.io/ai4science-workflow/#/skills/decision) · [Code](https://chemit797.github.io/ai4science-workflow/#/skills/code) · [Evaluation](https://chemit797.github.io/ai4science-workflow/#/skills/evaluation) · [File Structure](https://chemit797.github.io/ai4science-workflow/#/skills/file-structure) · [Dashboard](https://chemit797.github.io/ai4science-workflow/#/skills/dashboard)
 
-[夜班筛片演练](https://chemit797.github.io/ai4science-workflow/#/skills/phase5/examples) · [下载与校验](https://chemit797.github.io/ai4science-workflow/#/skills/phase5/download)
+按需安装示例：`python scripts/install.py --skill h5ad-web-explorer --skill leakfree-vault-splitter --target <project>/.agents/skills`
 
 ## 其他内容
 
